@@ -1,0 +1,46 @@
+Algorithme AnalysePhrase
+
+Variables
+    c : caractère
+    longueur, nbMots, nbVoyelles : entier
+    dansMot : booléen
+
+Début
+    longueur <- 0
+    nbMots <- 0
+    nbVoyelles <- 0
+    dansMot <- Faux
+
+    Lire(c)
+
+    Tant que c <> '.' Faire
+
+        // compter les caractères
+        longueur <- longueur + 1
+
+        // vérifier voyelles
+        Si c = 'a' OU c = 'e' OU c = 'i' OU c = 'o' OU c = 'u' 
+           OU c = 'A' OU c = 'E' OU c = 'I' OU c = 'O' OU c = 'U' Alors
+            nbVoyelles <- nbVoyelles + 1
+        FinSi
+
+        // compter les mots
+        Si c <> ' ' ET dansMot = Faux Alors
+            nbMots <- nbMots + 1
+            dansMot <- Vrai
+        FinSi
+
+        Si c = ' ' Alors
+            dansMot <- Faux
+        FinSi
+
+        Lire(c)
+
+    FinTantQue
+
+    // affichage des résultats
+    Ecrire("Longueur = ", longueur)
+    Ecrire("Nombre de mots = ", nbMots)
+    Ecrire("Nombre de voyelles = ", nbVoyelles)
+
+Fin
